@@ -1,2 +1,6 @@
 /* Enter your custom styles here */
-/* cfyugihojpk */
+
+.tileLayout {
+    display: inline-block;
+    margin-right: 1rem;
+}

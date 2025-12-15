@@ -4,45 +4,56 @@
     xmlns:f="sap.ui.layout.form"
     xmlns:l="sap.ui.layout"
     xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
     displayBlock="true">
-    <m:Page id="loginPage" title="EHSM Portal Login" showHeader="true">
-        <m:content>
-            <l:VerticalLayout width="100%" class="sapUiContentPadding">
-                <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
-                    title="Login Credentials"
-                    labelSpanXL="3"
-                    labelSpanL="3"
-                    labelSpanM="3"
-                    labelSpanS="12"
-                    adjustLabelSpan="false"
-                    emptySpanXL="4"
-                    emptySpanL="4"
-                    emptySpanM="4"
-                    emptySpanS="0"
-                    columnsXL="1"
-                    columnsL="1"
-                    columnsM="1"
-                    singleContainerFullSize="false" >
-                    <f:content>
-                        <m:Label text="Employee ID" />
-                        <m:Input id="employeeIdInput"
-                            placeholder="Enter Employee ID"
-                            value="{login>/EmployeeId}"
-                            width="100%" />
-                        <m:Label text="Password" />
-                        <m:Input id="passwordInput"
-                            type="Password"
-                            placeholder="Enter Password"
-                            value="{login>/Password}"
-                            width="100%" />
-                    </f:content>
-                </f:SimpleForm>
-                <m:Button text="Login"
-                    press=".onLoginPress"
-                    type="Emphasized"
-                    width="100%"
-                    class="sapUiTinyMarginTop" />
-            </l:VerticalLayout>
-        </m:content>
-    </m:Page>
+    <m:App id="app">
+        <m:Page id="loginPage" showHeader="false">
+            <m:content>
+                <m:FlexBox
+                    height="100%"
+                    alignItems="Center"
+                    justifyContent="Center"
+                    direction="Column"
+                    backgroundDesign="Solid">
+                    <m:items>
+                        <m:VBox class="sapUiSmallMarginBottom" alignItems="Center">
+                             <core:Icon src="sap-icon://shield" size="4rem" color="#0a6ed1" class="sapUiSmallMarginBottom"/>
+                             <m:Title text="EHSM Portal" level="H1" titleStyle="H1" class="sapUiSmallMarginBottom" />
+                             <m:Text text="Safety Engineer Access" class="sapUiSmallMarginBottom" />
+                        </m:VBox>
+                        
+                        <m:Panel width="350px" backgroundDesign="Transparent" class="sapUiContentPadding">
+                            <m:content>
+                                <m:VBox>
+                                    <m:Label text="Employee ID" design="Bold"/>
+                                    <m:Input id="employeeIdInput"
+                                        placeholder="Enter your ID"
+                                        value="{login>/EmployeeId}"
+                                        width="100%" 
+                                        class="sapUiSmallMarginBottom" >
+                                        <m:layoutData>
+                                            <m:FlexItemData growFactor="1" />
+                                        </m:layoutData>
+                                    </m:Input>
+                                    
+                                    <m:Label text="Password" design="Bold"/>
+                                    <m:Input id="passwordInput"
+                                        type="Password"
+                                        placeholder="Enter your Password"
+                                        value="{login>/Password}"
+                                        width="100%"
+                                        class="sapUiMediumMarginBottom" />
+                                        
+                                     <m:Button text="Login"
+                                        press=".onLoginPress"
+                                        type="Emphasized"
+                                        width="100%" />
+                                </m:VBox>
+                            </m:content>
+                        </m:Panel>
+                    </m:items>
+                </m:FlexBox>
+            </m:content>
+        </m:Page>
+    </m:App>
 </mvc:View>
