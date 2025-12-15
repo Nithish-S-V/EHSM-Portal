@@ -49,7 +49,8 @@
       "minUI5Version": "1.120.14",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.ui.table": {}
       }
     },
     "contentDensities": {
@@ -102,6 +103,27 @@
           "target": [
             "dashboard"
           ]
+        },
+        {
+          "pattern": "profile/{employeeId}",
+          "name": "profile",
+          "target": [
+            "profile"
+          ]
+        },
+        {
+          "pattern": "incidents/{employeeId}",
+          "name": "incidents",
+          "target": [
+            "incidents"
+          ]
+        },
+        {
+          "pattern": "risks/{employeeId}",
+          "name": "risks",
+          "target": [
+            "risks"
+          ]
         }
       ],
       "targets": {
@@ -112,6 +134,18 @@
         "dashboard": {
           "viewName": "Dashboard",
           "viewLevel": 2
+        },
+        "profile": {
+          "viewName": "Profile",
+          "viewLevel": 3
+        },
+        "incidents": {
+          "viewName": "Incidents",
+          "viewLevel": 3
+        },
+        "risks": {
+          "viewName": "Risks",
+          "viewLevel": 3
         },
         "notFound": {
           "viewName": "NotFound",

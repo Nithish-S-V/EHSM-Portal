@@ -1,0 +1,64 @@
+<mvc:View
+    controllerName="com.kaar.ehsmportal.controller.Incidents"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:t="sap.ui.table"
+    displayBlock="true">
+    <m:Page id="incidentsPage" title="Employee Incidents" showNavButton="true" navButtonPress=".onNavBack">
+        <m:content>
+            <t:Table
+                rows="{path:'incidents>/IncidentCollection'}"
+                selectionMode="None"
+                ariaLabelledBy="title">
+                <t:columns>
+                    <t:Column width="8rem">
+                        <m:Label text="Incident ID" />
+                        <t:template>
+                            <m:Text text="{incidents>IncidentId}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="15rem">
+                        <m:Label text="Description" />
+                        <t:template>
+                            <m:Text text="{incidents>IncidentDescription}" wrapping="true" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="8rem">
+                        <m:Label text="Category" />
+                        <t:template>
+                            <m:Text text="{incidents>IncidentCategory}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="8rem">
+                        <m:Label text="Priority" />
+                        <t:template>
+                            <m:ObjectStatus
+                                text="{incidents>IncidentPriority}"
+                                state="{= ${incidents>IncidentPriority} === 'High' ? 'Error' : (${incidents>IncidentPriority} === 'Medium' ? 'Warning' : 'Success') }" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="8rem">
+                        <m:Label text="Status" />
+                        <t:template>
+                            <m:ObjectStatus
+                                text="{incidents>IncidentStatus}"
+                                state="{= ${incidents>IncidentStatus} === 'Open' || ${incidents>IncidentStatus} === 'In Progress' ? 'Warning' : 'Success' }" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="10rem">
+                        <m:Label text="Incident Date" />
+                        <t:template>
+                            <m:Text text="{path:'incidents>IncidentDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="10rem">
+                        <m:Label text="Completion Date" />
+                        <t:template>
+                            <m:Text text="{path:'incidents>CompletionDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </m:content>
+    </m:Page>
+</mvc:View>

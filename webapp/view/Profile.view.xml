@@ -1,0 +1,51 @@
+<mvc:View
+    controllerName="com.kaar.ehsmportal.controller.Profile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m"
+    displayBlock="true">
+    <Page id="profilePage" title="Employee Profile" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader
+                responsive="true"
+                fullScreenOptimized="true"
+                title="{profileData>/FirstName} {profileData>/LastName}"
+                number="{profileData>/EmployeeId}"
+                numberUnit="Employee ID"
+                icon="sap-icon://person-placeholder">
+                <attributes>
+                    <ObjectAttribute title="Plant" text="{profileData>/Plant}"/>
+                    <ObjectAttribute title="Company" text="{profileData>/Company}"/>
+                    <ObjectAttribute title="Email" text="{profileData>/EmailId}"/>
+                    <ObjectAttribute title="Gender" text="{profileData>/Gender}"/>
+                    <ObjectAttribute title="Nationality" text="{profileData>/Nationality}"/>
+                </attributes>
+                <statuses>
+                    <ObjectStatus title="Employee Status" text="{profileData>/EmployeeStatus}"/>
+                    <ObjectStatus title="Start Date" text="{path:'profileData>/StartDate', type:'sap.ui.model.type.Date', formatOptions:{style:'long'}}"/>
+                </statuses>
+            </ObjectHeader>
+            <f:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                title="Contact Information"
+                labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0"
+                columnsXL="1" columnsL="1" columnsM="1"
+                singleContainerFullSize="false">
+                <f:content>
+                    <Label text="City" />
+                    <Text text="{profileData>/City}" />
+                    <Label text="Street" />
+                    <Text text="{profileData>/Street}" />
+                    <Label text="Postal Code" />
+                    <Text text="{profileData>/PostalCode}" />
+                    <Label text="Country" />
+                    <Text text="{profileData>/Country}" />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

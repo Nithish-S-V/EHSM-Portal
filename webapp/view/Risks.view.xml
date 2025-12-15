@@ -1,0 +1,62 @@
+<mvc:View
+    controllerName="com.kaar.ehsmportal.controller.Risks"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:t="sap.ui.table"
+    displayBlock="true">
+    <m:Page id="risksPage" title="Employee Risks" showNavButton="true" navButtonPress=".onNavBack">
+        <m:content>
+            <t:Table
+                rows="{path:'risks>/RiskCollection'}"
+                selectionMode="None"
+                ariaLabelledBy="title">
+                <t:columns>
+                    <t:Column width="8rem">
+                        <m:Label text="Risk ID" />
+                        <t:template>
+                            <m:Text text="{risks>RiskId}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="15rem">
+                        <m:Label text="Description" />
+                        <t:template>
+                            <m:Text text="{risks>RiskDescription}" wrapping="true" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="8rem">
+                        <m:Label text="Category" />
+                        <t:template>
+                            <m:Text text="{risks>RiskCategory}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="8rem">
+                        <m:Label text="Severity" />
+                        <t:template>
+                            <m:ObjectStatus
+                                text="{risks>RiskSeverity}"
+                                state="{= ${risks>RiskSeverity} === 'High' ? 'Error' : (${risks>RiskSeverity} === 'Medium' ? 'Warning' : 'Success') }" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="10rem">
+                        <m:Label text="Likelihood" />
+                        <t:template>
+                            <m:Text text="{risks>Likelihood}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="10rem">
+                        <m:Label text="Identification Date" />
+                        <t:template>
+                            <m:Text text="{path:'risks>RiskIdentificationDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}" wrapping="false" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="15rem">
+                        <m:Label text="Mitigation Measures" />
+                        <t:template>
+                            <m:Text text="{risks>MitigationMeasures}" wrapping="true" />
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </m:content>
+    </m:Page>
+</mvc:View>
