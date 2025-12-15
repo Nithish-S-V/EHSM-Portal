@@ -9,7 +9,17 @@
             <t:Table
                 rows="{path:'incidents>/IncidentCollection'}"
                 selectionMode="None"
+                visibleRowCountMode="Auto"
+                alternateRowColors="true"
                 ariaLabelledBy="title">
+                <t:extension>
+                    <m:OverflowToolbar>
+                        <m:Title text="Incidents Overview" level="H2"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField placeholder="Filter Incidents" width="15rem"/>
+                        <m:Button icon="sap-icon://sort" tooltip="Sort"/>
+                    </m:OverflowToolbar>
+                </t:extension>
                 <t:columns>
                     <t:Column width="8rem">
                         <m:Label text="Incident ID" />
