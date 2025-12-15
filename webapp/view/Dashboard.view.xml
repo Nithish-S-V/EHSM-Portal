@@ -1,0 +1,12 @@
+<mvc:View controllerName="com.kaar.ehsmportal.controller.Dashboard" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" displayBlock="true">
+    <Page id="dashboardPage" title="EHSM Safety Engineer Dashboard" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Text text="Welcome to your Dashboard, Employee ID: {dashboard>/employeeId}" class="sapUiContentPadding" />
+            <List headerText="Navigation">
+                <StandardListItem title="View Profile" type="Navigation" press=".onNavToProfile" />
+                <StandardListItem title="View Incidents" type="Navigation" press=".onNavToIncidents" />
+                <StandardListItem title="View Risks" type="Navigation" press=".onNavToRisks" />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

@@ -90,17 +90,34 @@
       },
       "routes": [
         {
-          "name": "RouteView1",
-          "pattern": ":?query:",
+          "pattern": "",
+          "name": "login",
           "target": [
-            "TargetView1"
+            "login"
+          ]
+        },
+        {
+          "pattern": "dashboard/{employeeId}",
+          "name": "dashboard",
+          "target": [
+            "dashboard"
           ]
         }
       ],
       "targets": {
-        "TargetView1": {
-          "id": "View1",
-          "name": "View1"
+        "login": {
+          "viewName": "Login",
+          "viewLevel": 1
+        },
+        "dashboard": {
+          "viewName": "Dashboard",
+          "viewLevel": 2
+        },
+        "notFound": {
+          "viewName": "NotFound",
+          "transition": "show",
+          "clearControlAggregation": false,
+          "viewLevel": 1
         }
       }
     },

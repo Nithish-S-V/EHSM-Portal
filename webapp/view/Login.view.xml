@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="com.kaar.ehsmportal.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:m="sap.m"
+    displayBlock="true">
+    <m:Page id="loginPage" title="EHSM Portal Login" showHeader="true">
+        <m:content>
+            <l:VerticalLayout width="100%" class="sapUiContentPadding">
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+                    title="Login Credentials"
+                    labelSpanXL="3"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false" >
+                    <f:content>
+                        <m:Label text="Employee ID" />
+                        <m:Input id="employeeIdInput"
+                            placeholder="Enter Employee ID"
+                            value="{login>/EmployeeId}"
+                            width="100%" />
+                        <m:Label text="Password" />
+                        <m:Input id="passwordInput"
+                            type="Password"
+                            placeholder="Enter Password"
+                            value="{login>/Password}"
+                            width="100%" />
+                    </f:content>
+                </f:SimpleForm>
+                <m:Button text="Login"
+                    press=".onLoginPress"
+                    type="Emphasized"
+                    width="100%"
+                    class="sapUiTinyMarginTop" />
+            </l:VerticalLayout>
+        </m:content>
+    </m:Page>
+</mvc:View>
